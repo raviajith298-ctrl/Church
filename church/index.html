@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITY HARVEST CHURCH</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons (Boxicons for professional look) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+        <!-- Header / Sticky Navbar -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+            </a>
+
+            <nav class="navbar" style="margin-left: auto;">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Background image will be handled in CSS -->
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content fade-in-up">
+                <span class="welcome-text">Welcome to City Harvest Church</span>
+                <h1 class="hero-title" style="font-size: 42px; line-height: 1.4; margin-bottom: 20px;">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</h1>
+                <p class="hero-desc" style="font-size: 24px; font-weight: 500; font-style: italic;">- John 3:16</p>
+                <div class="hero-buttons">
+                    <a href="about.html" class="btn btn-primary btn-large">Learn More</a>
+                    <a href="watch-live.html" class="btn btn-secondary btn-large"><i class='bx bx-play'></i> Watch Live</a>
+                </div>
+            </div>
+
+            <!-- Right Side Card: Service Times -->
+            <div class="hero-card slide-in-right glass-card">
+                <div class="card-header">
+                    <i class='bx bx-time-five'></i>
+                    <h3>Service Times</h3>
+                </div>
+                <ul class="service-list">
+                    <li>
+                        <div class="service-info">
+                            <h4>Sunday Worship</h4>
+                            <p>Main Sanctuary</p>
+                        </div>
+                        <span class="service-time">09:00 AM & 11:30 AM</span>
+                    </li>
+                    <li>
+                        <div class="service-info">
+                            <h4>Bible Study</h4>
+                            <p>Fellowship Hall</p>
+                        </div>
+                        <span class="service-time">Wed, 07:00 PM</span>
+                    </li>
+                    <li>
+                        <div class="service-info">
+                            <h4>Prayer Meeting</h4>
+                            <p>Prayer Room</p>
+                        </div>
+                        <span class="service-time">Fri, 06:00 PM</span>
+                    </li>
+                    <li>
+                        <div class="service-info">
+                            <h4>Youth Fellowship</h4>
+                            <p>Youth Center</p>
+                        </div>
+                        <span class="service-time">Sat, 05:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Bible Verse Section -->
+    <section class="daily-verse-section">
+        <div class="container">
+            <div class="gradient-card verse-card scale-in">
+                <i class='bx bxs-quote-left quote-icon'></i>
+                <div class="verse-content">
+                    <h3 id="dailyVerseText">"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."</h3>
+                    <p id="dailyVerseRef">- John 3:16</p>
+                </div>
+                <button class="btn btn-icon" id="refreshVerseBtn" aria-label="Refresh Verse">
+                    <i class='bx bx-refresh'></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events-section section-padding" id="events">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <span class="subtitle">Join Us</span>
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="events-grid">
+                <!-- Event Card 1 -->
+                <div class="event-card hover-lift fade-in-up delay-1">
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop" alt="Community Worship Night">
+                        <div class="date-badge">
+                            <span class="day">15</span>
+                            <span class="month">AUG</span>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Community Worship Night</h3>
+                        <div class="event-meta">
+                            <span><i class='bx bx-time'></i> 7:00 PM - 9:00 PM</span>
+                            <span><i class='bx bx-map'></i> Main Sanctuary</span>
+                        </div>
+                        <p>Join us for an evening of powerful worship and community fellowship. Everyone is welcome.</p>
+                        <a href="events.html" class="btn btn-outline">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Event Card 2 -->
+                <div class="event-card hover-lift fade-in-up delay-2">
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=1000&auto=format&fit=crop" alt="Youth Summer Camp">
+                        <div class="date-badge">
+                            <span class="day">22</span>
+                            <span class="month">AUG</span>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Youth Summer Camp</h3>
+                        <div class="event-meta">
+                            <span><i class='bx bx-time'></i> All Day Event</span>
+                            <span><i class='bx bx-map'></i> Pine Valley Retreat</span>
+                        </div>
+                        <p>A 3-day spiritual retreat for youth aged 13-18. Registration is required in advance.</p>
+                        <a href="events.html" class="btn btn-outline">Register Now</a>
+                    </div>
+                </div>
+
+                <!-- Event Card 3 -->
+                <div class="event-card hover-lift fade-in-up delay-3">
+                    <div class="event-img">
+                        <img src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=1000&auto=format&fit=crop" alt="Women's Breakfast">
+                        <div class="date-badge">
+                            <span class="day">05</span>
+                            <span class="month">SEP</span>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Women's Breakfast Meeting</h3>
+                        <div class="event-meta">
+                            <span><i class='bx bx-time'></i> 9:00 AM - 11:00 AM</span>
+                            <span><i class='bx bx-map'></i> Fellowship Hall</span>
+                        </div>
+                        <p>A special morning of fellowship, word, and delicious food for all women in our church.</p>
+                        <a href="events.html" class="btn btn-outline">Register Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40 fade-in">
+                <a href="events.html" class="btn btn-primary">View All Events</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Sermons -->
+    <section class="sermons-section section-padding bg-light" id="sermons">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <span class="subtitle">Listen & Grow</span>
+                <h2 class="section-title">Latest Sermons</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="sermons-grid">
+                <!-- Sermon 1 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-1">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=1000&auto=format&fit=crop" alt="Faith in the Storm">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">45:20</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Aug 11, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor John Doe</span>
+                        </div>
+                        <h3>Walking by Faith in the Storm</h3>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+
+                <!-- Sermon 2 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-2">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=1000&auto=format&fit=crop" alt="The Power of Prayer">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">38:15</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Aug 04, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor Sarah Smith</span>
+                        </div>
+                        <h3>The Power of Persistent Prayer</h3>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+
+                <!-- Sermon 3 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-3">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1444845026749-81a8220bc0ab?q=80&w=1000&auto=format&fit=crop" alt="Grace Unmeasured">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">52:10</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Jul 28, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor John Doe</span>
+                        </div>
+                        <h3>Grace Unmeasured</h3>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ministries Section -->
+    <section class="ministries-section section-padding" id="ministries">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <span class="subtitle">Get Involved</span>
+                <h2 class="section-title">Our Ministries</h2>
+                <div class="header-line"></div>
+                <p class="section-desc">There is a place for everyone to serve and grow at CITY HARVEST CHURCH.</p>
+            </div>
+
+            <div class="ministries-grid">
+                <a href="ministries.html" class="ministry-card fade-in-up delay-1">
+                    <div class="ministry-icon"><i class='bx bxs-face'></i></div>
+                    <h3>Kids Ministry</h3>
+                    <p>Nurturing the next generation in faith.</p>
+                </a>
+                <a href="ministries.html" class="ministry-card fade-in-up delay-2">
+                    <div class="ministry-icon"><i class='bx bx-group'></i></div>
+                    <h3>Youth Ministry</h3>
+                    <p>Empowering teens to live for Christ.</p>
+                </a>
+                <a href="ministries.html" class="ministry-card fade-in-up delay-3">
+                    <div class="ministry-icon"><i class='bx bx-female'></i></div>
+                    <h3>Women's Ministry</h3>
+                    <p>Connecting and growing together.</p>
+                </a>
+                <a href="ministries.html" class="ministry-card fade-in-up delay-4">
+                    <div class="ministry-icon"><i class='bx bx-male'></i></div>
+                    <h3>Men's Ministry</h3>
+                    <p>Building strong leaders and fathers.</p>
+                </a>
+                <a href="ministries.html" class="ministry-card fade-in-up delay-5">
+                    <div class="ministry-icon"><i class='bx bxs-music'></i></div>
+                    <h3>Music Ministry</h3>
+                    <p>Leading the congregation in worship.</p>
+                </a>
+                <a href="ministries.html" class="ministry-card fade-in-up delay-6">
+                    <div class="ministry-icon"><i class='bx bx-globe'></i></div>
+                    <h3>Outreach</h3>
+                    <p>Serving our local community and beyond.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation/Give Section -->
+    <section class="donation-section section-padding gradient-bg text-white">
+        <div class="container">
+            <div class="donation-content text-center fade-in">
+                <h2>Support Our Mission</h2>
+                <p>Your generosity helps us continue our ministries and reach more people with the love of Christ.</p>
+                <div class="donation-buttons">
+                    <button class="btn btn-white btn-large">Give Online</button>
+                    <a href="contact.html" class="btn btn-outline-white btn-large">Other Ways to Give</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Quick Contact -->
+    <section class="newsletter-section section-padding">
+        <div class="container">
+            <div class="newsletter-wrapper glass-card fade-in">
+                <div class="newsletter-text">
+                    <h3>Subscribe to Our Newsletter</h3>
+                    <p>Stay updated with our latest news, events, and announcements.</p>
+                </div>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-widget brand-widget">
+                    <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                        <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                        <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+                    </a>
+                    <p>A community of believers dedicated to sharing the gospel, nurturing spiritual growth, and serving our city with compassion and truth.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ministries.html">Ministries</a></li>
+                        <li><a href="sermons.html">Sermons</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget time-widget">
+                    <h3>Service Times</h3>
+                    <ul>
+                        <li><strong>Friday:</strong> 06:30 PM (Prayer)</li>
+                        <li><strong>Sunday:</strong> 08:00 AM & 10:30 AM</li>
+                        <li><strong>Wednesday:</strong> 07:00 PM (Bible Study)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class='bx bx-map'></i> Gowripuram bus stop, kurumbapatti zoological park ,salem</li>
+                        <li><i class='bx bx-phone'></i> +91 98431 27772</li>
+                        <li><i class='bx bx-phone'></i> +91 98439 27772</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; 2024 CITY HARVEST CHURCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

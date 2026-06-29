@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | CITY HARVEST CHURCH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 20px;
+        }
+        @media (max-width: 1024px) { .gallery-grid { column-count: 2; } }
+        @media (max-width: 768px) { .gallery-grid { column-count: 1; } }
+
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(106, 27, 154, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay i {
+            color: white;
+            font-size: 40px;
+            transform: scale(0.5);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .lightbox.active img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+        <!-- Header / Sticky Navbar -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+            </a>
+
+            <nav class="navbar" style="margin-left: auto;">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('assets/bg.jpg') center/cover; padding: 150px 0 80px; text-align: center; color: white;">
+        <div class="container fade-in-up">
+            <h1 class="hero-title" style="margin-bottom: 10px;">Photo Gallery</h1>
+            <p style="font-size: 18px; color: #cbd5e1;">Moments captured in our community.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-padding">
+        <div class="container">
+            
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 1">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 2">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1444845026749-81a8220bc0ab?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1444845026749-81a8220bc0ab?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 3">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 4">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 5">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 6">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 7">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=1000&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=500&auto=format&fit=crop" alt="Gallery Image 8">
+                    <div class="gallery-overlay"><i class='bx bx-zoom-in'></i></div>
+                </div>
+            </div>
+
+            <!-- Lightbox Container -->
+            <div class="lightbox" id="lightbox">
+                <button class="lightbox-close" id="lightboxClose">&times;</button>
+                <img src="" alt="Fullscreen Image" id="lightboxImg">
+            </div>
+
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-widget brand-widget">
+                    <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                        <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                        <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+                    </a>
+                    <p>A community of believers dedicated to sharing the gospel, nurturing spiritual growth, and serving our city with compassion and truth.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ministries.html">Ministries</a></li>
+                        <li><a href="sermons.html">Sermons</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget time-widget">
+                    <h3>Service Times</h3>
+                    <ul>
+                        <li><strong>Friday:</strong> 06:30 PM (Prayer)</li>
+                        <li><strong>Sunday:</strong> 08:00 AM & 10:30 AM</li>
+                        <li><strong>Wednesday:</strong> 07:00 PM (Bible Study)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class='bx bx-map'></i> Gowripuram bus stop, kurumbapatti zoological park ,salem</li>
+                        <li><i class='bx bx-phone'></i> +91 98431 27772</li>
+                        <li><i class='bx bx-phone'></i> +91 98439 27772</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; 2024 CITY HARVEST CHURCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Lightbox functionality
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Requests | Grace Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-shield-quarter'></i>
+            <h2>Grace Admin</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="dashboard.html"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                <li><a href="service-times.html"><i class='bx bx-time-five'></i> Service Times</a></li>
+            </ul>
+
+            <div class="menu-label">Content</div>
+            <ul>
+                <li><a href="events.html"><i class='bx bx-calendar-event'></i> Events</a></li>
+                <li><a href="sermons.html"><i class='bx bx-video'></i> Sermons</a></li>
+                <li><a href="gallery.html"><i class='bx bx-images'></i> Gallery</a></li>
+                <li><a href="announcements.html"><i class='bx bx-broadcast'></i> Announcements</a></li>
+            </ul>
+
+            <div class="menu-label">Community</div>
+            <ul>
+                <li><a href="prayer.html" class="active"><i class='bx bx-pray'></i> Prayer Requests</a></li>
+                <li><a href="users.html"><i class='bx bx-group'></i> Users</a></li>
+                <li><a href="#"><i class='bx bx-donate-heart'></i> Online Giving</a></li>
+                <li><a href="#"><i class='bx bx-message-square-detail'></i> Messages</a></li>
+            </ul>
+
+            <div class="menu-label">System</div>
+            <ul>
+                <li><a href="settings.html"><i class='bx bx-cog'></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="btn-logout" id="logoutBtn">
+                <i class='bx bx-log-out-circle'></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search requests...">
+                </div>
+            </div>
+            
+            <div class="top-navbar-right">
+                <button class="btn btn-icon" id="adminThemeToggle" style="background: transparent; color: var(--text-muted); border: none; box-shadow: none;">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <div class="profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Admin User">
+                    <div class="profile-info">
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div>
+                    <h1>Prayer Requests</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">View and manage prayer requests submitted by the congregation.</p>
+                </div>
+            </div>
+
+            <!-- Prayer Requests Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>All Requests</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <select style="padding: 8px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); outline: none;">
+                            <option>Status: All</option>
+                            <option>New / Unread</option>
+                            <option>Prayed For</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Submitted By</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>Healing for my mother</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Please pray for my mother as she goes into surgery tomorrow morning.</p>
+                            </td>
+                            <td>Sarah Jenkins</td>
+                            <td>Today, 2h ago</td>
+                            <td><span class="status-badge pending">New</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action view" title="View Details" data-modal-target="viewPrayerModal"><i class='bx bx-show'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Job Interview</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">I have a very important job interview on Friday. Praying for peace.</p>
+                            </td>
+                            <td>Michael T.</td>
+                            <td>Today, 5h ago</td>
+                            <td><span class="status-badge active" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Prayed For</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action view" title="View Details" data-modal-target="viewPrayerModal"><i class='bx bx-show'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Safe travels</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Traveling overseas this week with family.</p>
+                            </td>
+                            <td>Anonymous</td>
+                            <td>Yesterday</td>
+                            <td><span class="status-badge active" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Prayed For</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action view" title="View Details" data-modal-target="viewPrayerModal"><i class='bx bx-show'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- View Prayer Modal -->
+    <div class="modal-overlay" id="viewPrayerModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Prayer Request Details</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 20px;">
+                    <span style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Subject</span>
+                    <h4 style="font-size: 18px; margin: 5px 0;">Healing for my mother</h4>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div>
+                        <span style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Submitted By</span>
+                        <p style="margin: 5px 0; font-weight: 500;">Sarah Jenkins</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Date</span>
+                        <p style="margin: 5px 0; font-weight: 500;">Aug 14, 2024</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <span style="font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Message</span>
+                    <div style="background: rgba(0,0,0,0.02); border: 1px solid var(--border-color); padding: 15px; border-radius: 8px; margin-top: 5px;">
+                        <p style="margin: 0; font-size: 14px; line-height: 1.6;">Please pray for my mother as she goes into surgery tomorrow morning. We are trusting God for a successful procedure and quick recovery.</p>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="markPrayed" style="accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer;">
+                    <label for="markPrayed" style="margin: 0; cursor: pointer;">Mark as "Prayed For"</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 10px 20px;">Close</button>
+                <button class="btn btn-primary" style="padding: 10px 20px;">Save Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>

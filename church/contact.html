@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | CITY HARVEST CHURCH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        .contact-info-card {
+            background: var(--gradient);
+            color: white;
+            padding: 50px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(106, 27, 154, 0.25);
+        }
+        .contact-info-card h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .contact-item i {
+            font-size: 24px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 3px;
+        }
+        .contact-item p {
+            margin: 0;
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .map-container {
+            margin-top: 60px;
+            height: 400px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+        <!-- Header / Sticky Navbar -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+            </a>
+
+            <nav class="navbar" style="margin-left: auto;">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('assets/bg.jpg') center/cover; padding: 150px 0 80px; text-align: center; color: white;">
+        <div class="container fade-in-up">
+            <h1 class="hero-title" style="margin-bottom: 10px;">Contact Us</h1>
+            <p style="font-size: 18px; color: #cbd5e1;">We'd love to hear from you. Reach out with any questions or prayer requests.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding">
+        <div class="container">
+            
+            <div class="contact-grid">
+                <!-- Info -->
+                <div class="contact-info-card fade-in-up">
+                    <h3>Get In Touch</h3>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-map'></i>
+                        <div>
+                            <strong>Location</strong>
+                            <p>Gowripuram bus stop, kurumbapatti zoological park, salem</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-phone'></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <p>+91 98431 27772</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-envelope'></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>cityharvestchurch08@gmail.com</p>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class='bx bx-time-five'></i>
+                        <div>
+                            <strong>Office Hours</strong>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="social-icons" style="margin-top: 40px;">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="contact-form fade-in-up delay-1">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <select style="width: 100%; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: inherit; outline: none;">
+                                <option>General Inquiry</option>
+                                <option>Prayer Request</option>
+                                <option>Join a Ministry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 8px; padding: 15px;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="map-container fade-in-up delay-2">
+                <div style="text-align: center;">
+                    <i class='bx bx-map' style="font-size: 48px; color: var(--primary); margin-bottom: 10px;"></i>
+                    <p>Google Maps Integration Placeholder</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-widget brand-widget">
+                    <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                        <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                        <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+                    </a>
+                    <p>A community of believers dedicated to sharing the gospel, nurturing spiritual growth, and serving our city with compassion and truth.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ministries.html">Ministries</a></li>
+                        <li><a href="sermons.html">Sermons</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget time-widget">
+                    <h3>Service Times</h3>
+                    <ul>
+                        <li><strong>Friday:</strong> 06:30 PM (Prayer)</li>
+                        <li><strong>Sunday:</strong> 08:00 AM & 10:30 AM</li>
+                        <li><strong>Wednesday:</strong> 07:00 PM (Bible Study)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class='bx bx-map'></i> Gowripuram bus stop, kurumbapatti zoological park ,salem</li>
+                        <li><i class='bx bx-phone'></i> +91 98431 27772</li>
+                        <li><i class='bx bx-phone'></i> +91 98439 27772</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; 2024 CITY HARVEST CHURCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Message Sent!';
+            btn.style.background = '#10b981';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

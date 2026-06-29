@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management | Grace Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-shield-quarter'></i>
+            <h2>Grace Admin</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="dashboard.html"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                <li><a href="service-times.html"><i class='bx bx-time-five'></i> Service Times</a></li>
+            </ul>
+
+            <div class="menu-label">Content</div>
+            <ul>
+                <li><a href="events.html" class="active"><i class='bx bx-calendar-event'></i> Events</a></li>
+                <li><a href="sermons.html"><i class='bx bx-video'></i> Sermons</a></li>
+                <li><a href="gallery.html"><i class='bx bx-images'></i> Gallery</a></li>
+                <li><a href="announcements.html"><i class='bx bx-broadcast'></i> Announcements</a></li>
+            </ul>
+
+            <div class="menu-label">Community</div>
+            <ul>
+                <li><a href="prayer.html"><i class='bx bx-pray'></i> Prayer Requests</a></li>
+                <li><a href="users.html"><i class='bx bx-group'></i> Users</a></li>
+                <li><a href="#"><i class='bx bx-donate-heart'></i> Online Giving</a></li>
+                <li><a href="#"><i class='bx bx-message-square-detail'></i> Messages</a></li>
+            </ul>
+
+            <div class="menu-label">System</div>
+            <ul>
+                <li><a href="settings.html"><i class='bx bx-cog'></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="btn-logout" id="logoutBtn">
+                <i class='bx bx-log-out-circle'></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search events...">
+                </div>
+            </div>
+            
+            <div class="top-navbar-right">
+                <button class="btn btn-icon" id="adminThemeToggle" style="background: transparent; color: var(--text-muted); border: none; box-shadow: none;">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <div class="profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Admin User">
+                    <div class="profile-info">
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div>
+                    <h1>Event Management</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">Manage church events, registrations, and calendar.</p>
+                </div>
+                <button class="btn btn-primary" data-modal-target="eventModal"><i class='bx bx-plus'></i> Add New Event</button>
+            </div>
+
+            <!-- Events Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>All Events</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <select style="padding: 8px 15px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); outline: none;">
+                            <option>All Status</option>
+                            <option>Published</option>
+                            <option>Draft</option>
+                        </select>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Event Name</th>
+                            <th>Date & Time</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=100&auto=format&fit=crop" alt="Event" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                            </td>
+                            <td><strong>Community Worship Night</strong></td>
+                            <td>Aug 15, 2024<br><span style="font-size: 12px; color: var(--text-muted);">7:00 PM</span></td>
+                            <td>Main Sanctuary</td>
+                            <td><span class="status-badge active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=100&auto=format&fit=crop" alt="Event" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                            </td>
+                            <td><strong>Youth Summer Camp</strong></td>
+                            <td>Aug 22, 2024<br><span style="font-size: 12px; color: var(--text-muted);">All Day</span></td>
+                            <td>Pine Valley Retreat</td>
+                            <td><span class="status-badge active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=100&auto=format&fit=crop" alt="Event" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                            </td>
+                            <td><strong>Women's Breakfast Meeting</strong></td>
+                            <td>Sep 05, 2024<br><span style="font-size: 12px; color: var(--text-muted);">9:00 AM</span></td>
+                            <td>Fellowship Hall</td>
+                            <td><span class="status-badge pending">Draft</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="padding: 20px 25px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                    <p style="color: var(--text-muted); font-size: 14px; margin: 0;">Showing 1 to 3 of 12 events</p>
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn btn-icon" style="width: 30px; height: 30px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);"><i class='bx bx-chevron-left'></i></button>
+                        <button class="btn btn-icon" style="width: 30px; height: 30px; background: var(--primary); color: white; border: none;">1</button>
+                        <button class="btn btn-icon" style="width: 30px; height: 30px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);">2</button>
+                        <button class="btn btn-icon" style="width: 30px; height: 30px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);"><i class='bx bx-chevron-right'></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add/Edit Event Modal -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Event Details</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="text-align: center; margin-bottom: 25px;">
+                    <div style="width: 150px; height: 100px; border: 2px dashed var(--border-color); border-radius: 8px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer;">
+                        <div>
+                            <i class='bx bx-cloud-upload' style="font-size: 24px;"></i>
+                            <p style="font-size: 12px; margin: 0;">Upload Image</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Event Name</label>
+                    <input type="text" placeholder="e.g. Youth Worship Night" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Location</label>
+                    <input type="text" placeholder="e.g. Main Sanctuary" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+                
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Description</label>
+                    <textarea placeholder="Event details..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none; resize: vertical; min-height: 100px;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 10px 20px;">Cancel</button>
+                <button class="btn btn-primary" style="padding: 10px 20px;">Save Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>

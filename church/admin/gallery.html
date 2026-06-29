@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Management | Grace Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/admin.css">
+    <style>
+        .admin-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .admin-gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 1;
+            background: var(--bg-color);
+        }
+        .admin-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .admin-gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .admin-gallery-item:hover .admin-gallery-overlay {
+            opacity: 1;
+        }
+        .admin-gallery-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-shield-quarter'></i>
+            <h2>Grace Admin</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="dashboard.html"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                <li><a href="service-times.html"><i class='bx bx-time-five'></i> Service Times</a></li>
+            </ul>
+
+            <div class="menu-label">Content</div>
+            <ul>
+                <li><a href="events.html"><i class='bx bx-calendar-event'></i> Events</a></li>
+                <li><a href="sermons.html"><i class='bx bx-video'></i> Sermons</a></li>
+                <li><a href="gallery.html" class="active"><i class='bx bx-images'></i> Gallery</a></li>
+                <li><a href="announcements.html"><i class='bx bx-broadcast'></i> Announcements</a></li>
+            </ul>
+
+            <div class="menu-label">Community</div>
+            <ul>
+                <li><a href="prayer.html"><i class='bx bx-pray'></i> Prayer Requests</a></li>
+                <li><a href="users.html"><i class='bx bx-group'></i> Users</a></li>
+                <li><a href="#"><i class='bx bx-donate-heart'></i> Online Giving</a></li>
+                <li><a href="#"><i class='bx bx-message-square-detail'></i> Messages</a></li>
+            </ul>
+
+            <div class="menu-label">System</div>
+            <ul>
+                <li><a href="settings.html"><i class='bx bx-cog'></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="btn-logout" id="logoutBtn">
+                <i class='bx bx-log-out-circle'></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+            </div>
+            
+            <div class="top-navbar-right">
+                <button class="btn btn-icon" id="adminThemeToggle" style="background: transparent; color: var(--text-muted); border: none; box-shadow: none;">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <div class="profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Admin User">
+                    <div class="profile-info">
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div>
+                    <h1>Gallery Management</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">Upload and manage photos for the public gallery.</p>
+                </div>
+                <button class="btn btn-primary" data-modal-target="uploadImageModal"><i class='bx bx-upload'></i> Upload Images</button>
+            </div>
+
+            <!-- Filters -->
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 13px; background: var(--primary); color: white;">All Photos</button>
+                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 13px;">Worship</button>
+                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 13px;">Events</button>
+                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 13px;">Youth</button>
+                <button class="btn btn-outline" style="padding: 5px 15px; font-size: 13px;">Community</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="admin-gallery-grid">
+                <!-- Item 1 -->
+                <div class="admin-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=500&auto=format&fit=crop" alt="Gallery">
+                    <span class="admin-gallery-badge">Youth</span>
+                    <div class="admin-gallery-overlay">
+                        <button class="btn btn-icon" style="background: rgba(255,255,255,0.2);"><i class='bx bx-show'></i></button>
+                        <button class="btn btn-icon" style="background: rgba(239, 68, 68, 0.8);"><i class='bx bx-trash'></i></button>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="admin-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=500&auto=format&fit=crop" alt="Gallery">
+                    <span class="admin-gallery-badge">Worship</span>
+                    <div class="admin-gallery-overlay">
+                        <button class="btn btn-icon" style="background: rgba(255,255,255,0.2);"><i class='bx bx-show'></i></button>
+                        <button class="btn btn-icon" style="background: rgba(239, 68, 68, 0.8);"><i class='bx bx-trash'></i></button>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="admin-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1444845026749-81a8220bc0ab?q=80&w=500&auto=format&fit=crop" alt="Gallery">
+                    <span class="admin-gallery-badge">Events</span>
+                    <div class="admin-gallery-overlay">
+                        <button class="btn btn-icon" style="background: rgba(255,255,255,0.2);"><i class='bx bx-show'></i></button>
+                        <button class="btn btn-icon" style="background: rgba(239, 68, 68, 0.8);"><i class='bx bx-trash'></i></button>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="admin-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=500&auto=format&fit=crop" alt="Gallery">
+                    <span class="admin-gallery-badge">Community</span>
+                    <div class="admin-gallery-overlay">
+                        <button class="btn btn-icon" style="background: rgba(255,255,255,0.2);"><i class='bx bx-show'></i></button>
+                        <button class="btn btn-icon" style="background: rgba(239, 68, 68, 0.8);"><i class='bx bx-trash'></i></button>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="admin-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=500&auto=format&fit=crop" alt="Gallery">
+                    <span class="admin-gallery-badge">Worship</span>
+                    <div class="admin-gallery-overlay">
+                        <button class="btn btn-icon" style="background: rgba(255,255,255,0.2);"><i class='bx bx-show'></i></button>
+                        <button class="btn btn-icon" style="background: rgba(239, 68, 68, 0.8);"><i class='bx bx-trash'></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn btn-outline">Load More</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Upload Image Modal -->
+    <div class="modal-overlay" id="uploadImageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Images</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                
+                <div class="form-group" style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 100%; height: 200px; border: 2px dashed var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer; background: rgba(0,0,0,0.02);">
+                        <div>
+                            <i class='bx bx-cloud-upload' style="font-size: 48px; color: var(--primary);"></i>
+                            <p style="font-size: 15px; margin: 10px 0 5px;">Drag & Drop images here</p>
+                            <span style="font-size: 12px;">or click to browse (Max 5MB per file)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Assign Category</label>
+                    <select style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                        <option>Worship</option>
+                        <option>Events</option>
+                        <option>Youth</option>
+                        <option>Community</option>
+                    </select>
+                </div>
+                
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 10px 20px;">Cancel</button>
+                <button class="btn btn-primary" style="padding: 10px 20px;"><i class='bx bx-upload'></i> Start Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>

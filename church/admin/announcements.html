@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | Grace Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-shield-quarter'></i>
+            <h2>Grace Admin</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="dashboard.html"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                <li><a href="service-times.html"><i class='bx bx-time-five'></i> Service Times</a></li>
+            </ul>
+
+            <div class="menu-label">Content</div>
+            <ul>
+                <li><a href="events.html"><i class='bx bx-calendar-event'></i> Events</a></li>
+                <li><a href="sermons.html"><i class='bx bx-video'></i> Sermons</a></li>
+                <li><a href="gallery.html"><i class='bx bx-images'></i> Gallery</a></li>
+                <li><a href="announcements.html" class="active"><i class='bx bx-broadcast'></i> Announcements</a></li>
+            </ul>
+
+            <div class="menu-label">Community</div>
+            <ul>
+                <li><a href="prayer.html"><i class='bx bx-pray'></i> Prayer Requests</a></li>
+                <li><a href="users.html"><i class='bx bx-group'></i> Users</a></li>
+                <li><a href="#"><i class='bx bx-donate-heart'></i> Online Giving</a></li>
+                <li><a href="#"><i class='bx bx-message-square-detail'></i> Messages</a></li>
+            </ul>
+
+            <div class="menu-label">System</div>
+            <ul>
+                <li><a href="settings.html"><i class='bx bx-cog'></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="btn-logout" id="logoutBtn">
+                <i class='bx bx-log-out-circle'></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search announcements...">
+                </div>
+            </div>
+            
+            <div class="top-navbar-right">
+                <button class="btn btn-icon" id="adminThemeToggle" style="background: transparent; color: var(--text-muted); border: none; box-shadow: none;">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <div class="profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Admin User">
+                    <div class="profile-info">
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div>
+                    <h1>Announcements</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">Manage church news and global announcements.</p>
+                </div>
+                <button class="btn btn-primary" data-modal-target="announcementModal"><i class='bx bx-plus'></i> New Announcement</button>
+            </div>
+
+            <!-- Announcements Table -->
+            <div class="table-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Date Posted</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong>VBS Registration Now Open</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Vacation Bible School registration is officially open for all kids ages 5-12.</p>
+                            </td>
+                            <td>Aug 10, 2024</td>
+                            <td>Emily Davis</td>
+                            <td><span class="status-badge active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Building Fund Update</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">We are thrilled to announce that we have reached 80% of our building fund goal!</p>
+                            </td>
+                            <td>Aug 01, 2024</td>
+                            <td>Admin User</td>
+                            <td><span class="status-badge active">Published</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong>Thanksgiving Dinner Setup</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 0; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">We need volunteers for the upcoming Thanksgiving dinner setup.</p>
+                            </td>
+                            <td>-</td>
+                            <td>Sarah Smith</td>
+                            <td><span class="status-badge pending">Draft</span></td>
+                            <td>
+                                <div class="action-btns">
+                                    <button class="btn-action edit" title="Edit"><i class='bx bx-edit'></i></button>
+                                    <button class="btn-action delete" title="Delete"><i class='bx bx-trash'></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add/Edit Announcement Modal -->
+    <div class="modal-overlay" id="announcementModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Announcement Details</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" placeholder="e.g. VBS Registration" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+                
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Content</label>
+                    <textarea placeholder="Write announcement here..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none; resize: vertical; min-height: 150px;"></textarea>
+                </div>
+                
+                <div class="form-group" style="margin-top: 15px; display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="publishNow" style="accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer;">
+                    <label for="publishNow" style="margin: 0; cursor: pointer;">Publish immediately</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 10px 20px;">Cancel</button>
+                <button class="btn btn-primary" style="padding: 10px 20px;">Save Announcement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>

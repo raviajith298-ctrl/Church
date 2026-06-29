@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sermons | CITY HARVEST CHURCH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+        <!-- Header / Sticky Navbar -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+            </a>
+
+            <nav class="navbar" style="margin-left: auto;">
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('assets/bg.jpg') center/cover; padding: 150px 0 80px; text-align: center; color: white;">
+        <div class="container fade-in-up">
+            <h1 class="hero-title" style="margin-bottom: 10px;">Sermons</h1>
+            <p style="font-size: 18px; color: #cbd5e1;">Listen, learn, and grow in your faith.</p>
+        </div>
+    </section>
+
+    <!-- Sermons Section -->
+    <section class="section-padding">
+        <div class="container">
+            
+            <!-- Filter / Search (Visual only for frontend) -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;" class="fade-in">
+                <div style="display: flex; gap: 15px;">
+                    <select style="padding: 12px 20px; border-radius: 50px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: inherit; outline: none; cursor: pointer;">
+                        <option value="">All Speakers</option>
+                        <option value="john">Pastor John Doe</option>
+                        <option value="sarah">Pastor Sarah Smith</option>
+                    </select>
+                    <select style="padding: 12px 20px; border-radius: 50px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: inherit; outline: none; cursor: pointer;">
+                        <option value="">All Topics</option>
+                        <option value="faith">Faith</option>
+                        <option value="grace">Grace</option>
+                        <option value="prayer">Prayer</option>
+                    </select>
+                </div>
+                <div style="position: relative; width: 300px; max-width: 100%;">
+                    <input type="text" placeholder="Search sermons..." style="width: 100%; padding: 12px 20px; padding-right: 40px; border-radius: 50px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-family: inherit; outline: none;">
+                    <i class='bx bx-search' style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px;"></i>
+                </div>
+            </div>
+
+            <!-- Sermons Grid -->
+            <div class="sermons-grid" style="margin-top: 0;">
+                <!-- Sermon 1 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-1">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1438283173091-5dbf5c5a3206?q=80&w=1000&auto=format&fit=crop" alt="Faith in the Storm">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">45:20</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Aug 11, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor John Doe</span>
+                        </div>
+                        <h3>Walking by Faith in the Storm</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Discover how to trust God even when circumstances seem impossible.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+
+                <!-- Sermon 2 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-2">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?q=80&w=1000&auto=format&fit=crop" alt="The Power of Prayer">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">38:15</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Aug 04, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor Sarah Smith</span>
+                        </div>
+                        <h3>The Power of Persistent Prayer</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Learn why Jesus taught us to pray without ceasing and giving up.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+
+                <!-- Sermon 3 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-3">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1444845026749-81a8220bc0ab?q=80&w=1000&auto=format&fit=crop" alt="Grace Unmeasured">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">52:10</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Jul 28, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor John Doe</span>
+                        </div>
+                        <h3>Grace Unmeasured</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Exploring the depths of God's unmerited favor towards us.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+
+                <!-- Sermon 4 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-1">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?q=80&w=1000&auto=format&fit=crop" alt="Community Matters">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">41:05</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Jul 21, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor Sarah Smith</span>
+                        </div>
+                        <h3>Why Community Matters</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">We were not meant to do life alone. Find out why.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+                
+                <!-- Sermon 5 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-2">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop" alt="The Prodigal Son">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">48:30</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Jul 14, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor John Doe</span>
+                        </div>
+                        <h3>The Father's Heart</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">A deep dive into the parable of the prodigal son.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+                
+                <!-- Sermon 6 -->
+                <div class="sermon-card hover-zoom fade-in-up delay-3">
+                    <div class="sermon-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1529070538774-1843cb1c65f8?q=80&w=1000&auto=format&fit=crop" alt="Living Water">
+                        <div class="play-overlay">
+                            <i class='bx bx-play-circle'></i>
+                        </div>
+                        <span class="duration">39:45</span>
+                    </div>
+                    <div class="sermon-info">
+                        <div class="sermon-meta">
+                            <span class="date"><i class='bx bx-calendar'></i> Jul 07, 2024</span>
+                            <span class="speaker"><i class='bx bx-user'></i> Pastor Sarah Smith</span>
+                        </div>
+                        <h3>Living Water</h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">Jesus and the woman at the well: satisfying our deepest thirst.</p>
+                        <a href="watch-live.html" class="read-more">Listen Now <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: center; margin-top: 50px; gap: 10px;" class="fade-in">
+                <button class="btn btn-icon" style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);"><i class='bx bx-chevron-left'></i></button>
+                <button class="btn btn-icon" style="background: var(--primary); color: var(--white); border: none;">1</button>
+                <button class="btn btn-icon" style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);">2</button>
+                <button class="btn btn-icon" style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);">3</button>
+                <button class="btn btn-icon" style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color);"><i class='bx bx-chevron-right'></i></button>
+            </div>
+
+        </div>
+    </section>
+
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-widget brand-widget">
+                    <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                        <img src="assets/logo.jpeg" alt="Logo Icon" style="height: 45px; width: auto; object-fit: contain;">
+                        <img src="assets/logo text.jpeg" alt="CITY HARVEST CHURCH" style="height: 35px; width: auto; object-fit: contain;">
+                    </a>
+                    <p>A community of believers dedicated to sharing the gospel, nurturing spiritual growth, and serving our city with compassion and truth.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class='bx bxl-facebook'></i></a>
+                        <a href="#"><i class='bx bxl-twitter'></i></a>
+                        <a href="#"><i class='bx bxl-instagram'></i></a>
+                        <a href="#"><i class='bx bxl-youtube'></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget links-widget">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="ministries.html">Ministries</a></li>
+                        <li><a href="sermons.html">Sermons</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget time-widget">
+                    <h3>Service Times</h3>
+                    <ul>
+                        <li><strong>Friday:</strong> 06:30 PM (Prayer)</li>
+                        <li><strong>Sunday:</strong> 08:00 AM & 10:30 AM</li>
+                        <li><strong>Wednesday:</strong> 07:00 PM (Bible Study)</li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class='bx bx-map'></i> Gowripuram bus stop, kurumbapatti zoological park ,salem</li>
+                        <li><i class='bx bx-phone'></i> +91 98431 27772</li>
+                        <li><i class='bx bx-phone'></i> +91 98439 27772</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container text-center">
+                <p>&copy; 2024 CITY HARVEST CHURCH. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

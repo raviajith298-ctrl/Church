@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Grace Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-shield-quarter'></i>
+            <h2>Grace Admin</h2>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-label">Main Menu</div>
+            <ul>
+                <li><a href="dashboard.html" class="active"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                <li><a href="service-times.html"><i class='bx bx-time-five'></i> Service Times</a></li>
+            </ul>
+
+            <div class="menu-label">Content</div>
+            <ul>
+                <li><a href="events.html"><i class='bx bx-calendar-event'></i> Events</a></li>
+                <li><a href="sermons.html"><i class='bx bx-video'></i> Sermons</a></li>
+                <li><a href="gallery.html"><i class='bx bx-images'></i> Gallery</a></li>
+                <li><a href="announcements.html"><i class='bx bx-broadcast'></i> Announcements</a></li>
+            </ul>
+
+            <div class="menu-label">Community</div>
+            <ul>
+                <li><a href="prayer.html"><i class='bx bx-pray'></i> Prayer Requests</a></li>
+                <li><a href="users.html"><i class='bx bx-group'></i> Users</a></li>
+                <li><a href="#"><i class='bx bx-donate-heart'></i> Online Giving</a></li>
+                <li><a href="#"><i class='bx bx-message-square-detail'></i> Messages</a></li>
+            </ul>
+
+            <div class="menu-label">System</div>
+            <ul>
+                <li><a href="settings.html"><i class='bx bx-cog'></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="btn-logout" id="logoutBtn">
+                <i class='bx bx-log-out-circle'></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="top-navbar-left">
+                <button class="menu-toggle" id="menuToggle"><i class='bx bx-menu'></i></button>
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+            </div>
+            
+            <div class="top-navbar-right">
+                <button class="btn btn-icon" id="adminThemeToggle" style="background: transparent; color: var(--text-muted); border: none; box-shadow: none;">
+                    <i class='bx bx-moon'></i>
+                </button>
+                <div class="nav-icon">
+                    <i class='bx bx-bell'></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Admin User">
+                    <div class="profile-info">
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                    <i class='bx bx-chevron-down'></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-container">
+            <div class="page-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">Welcome back! Here is what's happening today.</p>
+                </div>
+                <div class="action-btns" style="gap: 15px;">
+                    <button class="btn btn-primary" data-modal-target="addEventModal"><i class='bx bx-plus'></i> Add Event</button>
+                    <button class="btn btn-outline" data-modal-target="uploadSermonModal"><i class='bx bx-upload'></i> Sermon</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary"><i class='bx bx-calendar-check'></i></div>
+                    <div class="stat-details">
+                        <h3>24</h3>
+                        <p>Total Events</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success"><i class='bx bx-video'></i></div>
+                    <div class="stat-details">
+                        <h3>156</h3>
+                        <p>Total Sermons</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning"><i class='bx bx-pray'></i></div>
+                    <div class="stat-details">
+                        <h3>12</h3>
+                        <p>New Prayer Requests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon info"><i class='bx bx-donate-heart'></i></div>
+                    <div class="stat-details">
+                        <h3>$4,520</h3>
+                        <p>Donations (This Week)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Grid -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px;">
+                
+                <!-- Upcoming Events Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Upcoming Events</h3>
+                        <a href="events.html" style="font-size: 14px; color: var(--primary);">View All</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Community Worship Night</td>
+                                <td>Aug 15, 2024</td>
+                                <td>Main Sanctuary</td>
+                                <td><span class="status-badge active">Published</span></td>
+                            </tr>
+                            <tr>
+                                <td>Youth Summer Camp</td>
+                                <td>Aug 22, 2024</td>
+                                <td>Pine Valley</td>
+                                <td><span class="status-badge active">Published</span></td>
+                            </tr>
+                            <tr>
+                                <td>Women's Breakfast</td>
+                                <td>Sep 05, 2024</td>
+                                <td>Fellowship Hall</td>
+                                <td><span class="status-badge pending">Draft</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recent Prayer Requests -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Recent Prayer Requests</h3>
+                    </div>
+                    <div style="padding: 0 25px;">
+                        <!-- Item -->
+                        <div style="padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <h4 style="font-size: 14px; margin: 0;">Healing for my mother</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);">2h ago</span>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">By Sarah Jenkins</p>
+                        </div>
+                        <!-- Item -->
+                        <div style="padding: 15px 0; border-bottom: 1px solid var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <h4 style="font-size: 14px; margin: 0;">Job Interview</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);">5h ago</span>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">By Michael T.</p>
+                        </div>
+                        <!-- Item -->
+                        <div style="padding: 15px 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <h4 style="font-size: 14px; margin: 0;">Safe travels</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);">1d ago</span>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">By Anonymous</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals (Placeholders for Quick Actions) -->
+    <!-- Add Event Modal -->
+    <div class="modal-overlay" id="addEventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Event</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" placeholder="e.g. Youth Worship Night" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Date</label>
+                    <input type="date" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 8px 20px;">Cancel</button>
+                <button class="btn btn-primary" style="padding: 8px 20px;">Save Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Sermon Modal -->
+    <div class="modal-overlay" id="uploadSermonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Sermon</h3>
+                <button class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Sermon Title</label>
+                    <input type="text" placeholder="e.g. Walking by Faith" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>YouTube Video Link</label>
+                    <input type="url" placeholder="https://youtube.com/..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); margin-top: 5px; outline: none;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline modal-cancel" style="padding: 8px 20px;">Cancel</button>
+                <button class="btn btn-primary" style="padding: 8px 20px;">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/admin.js"></script>
+</body>
+</html>
